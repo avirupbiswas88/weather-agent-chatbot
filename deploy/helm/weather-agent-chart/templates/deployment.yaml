@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "weather-agent.fullname" . }}
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: {{ include "weather-agent.name" . }}
+  template:
+    metadata:
+      labels:
+        app: {{ include "weather-agent.name" . }}
+    spec:
+      containers:
+        - name: {{ .Chart.Name }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports:
+            - containerPort: 8080
+          env:
+            - name: OPENAI_API_KEY
+              value: {{ .Values.env.openAiApiKey | quote }}
+            - name: TAVILY_API_KEY
+              value: {{ .Values.env.tavilyApiKey | quote }}
+            - name: MILVUS_URI
+              value: {{ .Values.env.milvusUri | quote }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5

@@ -1,0 +1,27 @@
+replicaCount: 2
+
+image:
+  repository: image-registry.openshift-image-registry.svc:5000/weather-agent-namespace/weather-agent
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+service:
+  type: ClusterIP
+  port: 8080
+
+route:
+  enabled: true
+  host: ://your-cluster.com
+
+env:
+  openAiApiKey: "REPLACE_WITH_SECRET"
+  tavilyApiKey: "REPLACE_WITH_SECRET"
+  milvusUri: "http://cluster.local"
+
+resources:
+  limits:
+    cpu: "1"
+    memory: 1Gi
+  requests:
+    cpu: 250m
+    memory: 512Mi

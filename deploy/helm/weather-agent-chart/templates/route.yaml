@@ -1,0 +1,13 @@
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "weather-agent.fullname" . }}
+spec:
+  host: {{ .Values.route.host }}
+  to:
+    kind: Service
+    name: {{ include "weather-agent.fullname" . }}
+  port:
+    targetPort: 8080
+{{- end }}
